@@ -17,14 +17,14 @@ Analyzing either layer in isolation risks conflating short-term communication bu
 
 ## 2. Theoretical & Methodological Framework
 Following **Stadtfeld & Block (2017)**, Dynamic Network Actor Models decompose continuous-time relational event streams into two conditionally independent actor-oriented processes:
-1. **Rate Sub-Model:** Models *when* an actor \(i\) initiates an outgoing communication event via an exponential waiting-time distribution governed by actor activity covariates.
-2. **Choice Sub-Model:** Given that actor \(i\) initiates a call at time \(t\), models *whom* actor \(i\) selects as receiver \(j\) via a multinomial logit choice function conditioned on the current network state \(x(t)\):
+1. **Rate Sub-Model:** Models *when* an actor $i$ initiates an outgoing communication event via an exponential waiting-time distribution governed by actor activity covariates.
+2. **Choice Sub-Model:** Given that actor $i$ initiates a call at time $t$, models *whom* actor $i$ selects as receiver $j$ via a multinomial logit choice function conditioned on the current network state $x(t)$:
 
-\[P(i \rightarrow j \mid x(t), \beta) = \frac{\exp(\beta^\top s(i, j, x(t)))}{\sum_{k \neq i} \exp(\beta^\top s(i, k, x(t)))}\]
+$$P(i \rightarrow j \mid x(t), \beta) = \frac{\exp(\beta^\top s(i, j, x(t)))}{\sum_{k \neq i} \exp(\beta^\top s(i, k, x(t)))}$$
 
 To evaluate temporal granularity, I compare nested Choice specifications using **Log-Likelihood**, **AIC**, and **BIC**:
 * **Model 1 (Cumulative Baseline):** Unweighted cumulative call inertia and reciprocity.
-* **Model 2 (7-Day Windowed):** Time-windowed call inertia and reciprocity (\(\Delta t = 604,800\text{ s}\)).
+* **Model 2 (7-Day Windowed):** Time-windowed call inertia and reciprocity ($\Delta t = 604,800\text{ s}$).
 * **Model 3 (Cross-Modal Full):** Combines 7-day windowed call effects with time-varying survey friendship ties (`tie(friendship_net)`), shared dormitory floor (`same(floor)`), and academic cohort homophily (`same(gradeType)`).
 
 ---
