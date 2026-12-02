@@ -38,7 +38,7 @@ To evaluate temporal granularity, I compare nested Choice specifications using *
 | **Model 3:** Full Cross-Modal (7-Day Traces + Survey) | -616.92 | 1243.83 | 1264.25 |
 
 ### Parameter Estimates (Full Cross-Modal Model)
-![DyNAM Choice Sub-Model Forest Plot](C:\Users\hp\Documents\R course\Multi-Modal Dynamic Network Modeling Relational Events & Longitudinal Surveys\plots)
+![DyNAM Choice Sub-Model Forest Plot](plots/dynam_forest_plot.png)
 
 * **Temporal Decay ($\Delta\text{AIC} = -13.85$):** Restricting call inertia and reciprocity to a 7-day rolling window improves model fit over cumulative call history, confirming that recent conversational momentum drives immediate partner selection.
 * **Cross-Modal Alignment ($\Delta\text{AIC} = -140.94$):** Self-reported survey friendships (`tie(friendship_net)`, $\hat{\beta} \approx 2.07$) remain a strong, independent predictor of phone call selection alongside 7-day call inertia ($\hat{\beta} \approx 4.48$), 7-day reciprocity ($\hat{\beta} \approx 0.72$), and academic cohort homophily ($\hat{\beta} \approx 0.66$).
